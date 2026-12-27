@@ -1,4 +1,5 @@
-# SetUp & Installation
+# Project Creating Steps
+## SetUp & Installation
 ### 1. Create project repository and virtual environment
 - Create env setup : py -m venv .venv
 - Activate env : venv\Scripts\activate
@@ -28,3 +29,13 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
 - check health APi : app/api/v1/health.py
 - import onto main.py
 - update .gitignore:
+
+## Logging & Error Handling
+- Update .env.example & app/core/config.py
+  - Add in .env LOG_LEVEL=INFO , LOG_DIR=logs
+  - Add into config file also
+- Logging Setup (app/core/logging.py)
+- Custom Exceptions (app/core/exceptions.py)
+- Middleware & Exception Handlers (app/core/middleware.py, app/main.py)
+- Add expection code : app/core/expection_hanlders.py
+- import middleware and expextion_handler file on app/main.py

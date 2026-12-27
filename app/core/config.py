@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     api_v1_prefix:str = "/api/v1"
     database_url: str
     redis_url: str
+    log_level:str="INFO"
+    log_dir: str = "logs"
 
     model_config = SettingsConfigDict(env_file=".env" , extra="ignore")
 
