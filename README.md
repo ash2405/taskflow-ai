@@ -9,7 +9,9 @@
       app/core/__init__.py app/core/config.py app/main.py .env.example .gitignore pyproject.toml
 ### 2. Dependencies (pyproject.toml)
 ```py
-pyproject.toml modern Python projects (jaise aapka FastAPI + SQLAlchemy + Alembic setup) ki central configuration file hai. Pehle jo kaam alag-alag files mein bikhra rehta tha—setup.py, setup.cfg, requirements.txt, pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
+pyproject.toml modern Python projects (jaise aapka FastAPI + SQLAlchemy + Alembic setup) ki central 
+configuration file hai. Pehle jo kaam alag-alag files mein bikhra rehta tha—setup.py, setup.cfg, requirements.txt, 
+pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
 
 - Project Metadata & Dependencies ([project])
 - Build System ([build-system])
