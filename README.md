@@ -51,3 +51,14 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
 * Create lifespan to dispose engine  : app/core/lifespan.py
     - Lifespan Engine Disposal (app/main.py)
 * Readiness Check (app/api/v1/health.py)
+
+## Multi-Tenant Core Models
+* Shared Mixins (app/models/mixins.py)
+  - UUIDPrimaryKeyMixin
+  - TimestampMixin
+  - TenantScopedMixin
+* Tenant Model (app/models/tenant.py)
+* User Model (app/models/user.py)
+* Tenant Membership & RBAC Role (app/models/membership.py)
+* Project Model (app/models/project.py)
+* Task Model (app/models/task.py)
