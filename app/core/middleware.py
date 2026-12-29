@@ -20,14 +20,14 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
             logger.exception(
                 f"Unhandled error on {request.method} {request.url.path} ({duration_ms}ms)"
             )
-
-            raise
-        finally:
             request_id_ctx.reset(token)
+            raise
+        
 
         duration_ms = round((time.perf_counter() - start) * 1000, 2)
         response.headers["X-Request-ID"] = req_id
         logger.info(
             f"{request.method} {request.url.path} -> {response.status_code} ({duration_ms}ms)"
         )
+        request_id_ctx.reset(token)
         return response

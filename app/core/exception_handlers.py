@@ -1,4 +1,7 @@
+from typing import Any
+
 from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from loguru import logger
@@ -7,56 +10,72 @@ from app.core.expection import AppError
 from app.core.logging import request_id_ctx
 
 
-def _error_payload(
+def _problem_response(
+    request: Request,
     *,
+    status_code: int,
     code: str,
-    message: str,
-    details: object = None,
-) -> dict:
-    return {
-        "error": {
-            "code": code,
-            "message": message,
-            "details": details,
-            "request_id": request_id_ctx.get(),
-        }
-    }
-
-
-async def app_error_handler(_: Request, exc: AppError) -> JSONResponse:
-    return JSONResponse(
-        status_code=exc.status_code,
-        content=_error_payload(
-            code=exc.code,
-            message=exc.message,
-            details=exc.details,
-        ),
-    )
-
-
-async def validation_error_handler(
-    _: Request, exc: RequestValidationError
+    title: str,
+    detail: str,
+    problem_type: str = "about:blank",
+    errors: Any = None,
 ) -> JSONResponse:
-    logger.warning(f"Validation error: {exc.errors()}")
+    payload: dict[str, Any] = {
+        "type": problem_type,
+        "title": title,
+        "status": status_code,
+        "detail": detail,
+        "instance": str(request.url.path),
+        "code": code,
+        "request_id": request_id_ctx.get(),
+    }
+    if errors is not None:
+        payload["errors"] = jsonable_encoder(errors)
+
     return JSONResponse(
-        status_code=422,
-        content=_error_payload(
-            code="VALIDATION_ERROR",
-            message="Request validation failed",
-            details=exc.errors(),
-        ),
+        status_code=status_code,
+        content=payload,
+        media_type="application/problem+json",
     )
 
 
-async def unhandled_error_handler(_: Request, exc: Exception) -> JSONResponse:
+async def app_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, AppError)
+    return _problem_response(
+        request,
+        status_code=exc.status_code,
+        code=exc.code,
+        title=exc.code.replace("_", " ").title(),
+        detail=exc.message,
+        problem_type=f"https://api.taskflow.local/errors/{exc.code.lower()}",
+        errors=exc.details,
+    )
+
+
+async def validation_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, RequestValidationError)
+    validation_errors = exc.errors()
+    logger.warning(f"Validation error: {validation_errors}")
+    return _problem_response(
+        request,
+        status_code=422,
+        code="VALIDATION_ERROR",
+        title="Validation Error",
+        detail="Request validation failed",
+        problem_type="https://api.taskflow.local/errors/validation_error",
+        errors=validation_errors,
+    )
+
+
+async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
     logger.exception(f"Unexpected exception: {exc}")
-    return JSONResponse(
+    return _problem_response(
+        request,
         status_code=500,
-        content=_error_payload(
-            code="INTERNAL_SERVER_ERROR",
-            message="An unexpected error occurred",
-            details=None,
-        ),
+        code="INTERNAL_SERVER_ERROR",
+        title="Internal Server Error",
+        detail="An unexpected error occurred",
+        problem_type="https://api.taskflow.local/errors/internal_server_error",
     )
 
 

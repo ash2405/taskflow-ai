@@ -32,10 +32,22 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
 
 ## Logging & Error Handling
 - Update .env.example & app/core/config.py
-  - Add in .env LOG_LEVEL=INFO , LOG_DIR=logs
+  - Add in .env LOG_LEVEL=INFO , LOG_DIR=logs, LOG_JSON=false
   - Add into config file also
 - Logging Setup (app/core/logging.py)
 - Custom Exceptions (app/core/exceptions.py)
 - Middleware & Exception Handlers (app/core/middleware.py, app/main.py)
 - Add expection code : app/core/expection_hanlders.py
 - import middleware and expextion_handler file on app/main.py
+
+## PostgreSQL + Async SQLAlchemy
+* Database Pool Config (app/core/config.py & .env.example)
+  Pool sizing ko env-driven rakho taaki Docker/workers mein connection exhaustion na ho:
+    - DB_POOL_SIZE=10
+    - DB_MAX_OVERFLOW=20
+    - DB_ECHO=false
+* Async Engine, Base & Session (app/db/session.py)
+    - Create get_db function for database connection
+* Create lifespan to dispose engine  : app/core/lifespan.py
+    - Lifespan Engine Disposal (app/main.py)
+* Readiness Check (app/api/v1/health.py)

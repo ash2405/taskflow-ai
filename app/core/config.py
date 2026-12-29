@@ -9,6 +9,12 @@ class Settings(BaseSettings):
     redis_url: str
     log_level:str="INFO"
     log_dir: str = "logs"
+    log_json:bool = False
+    db_pool_size: int = 10
+    db_max_overflow: int = 20
+    db_echo: bool = False
+    debug: bool = False
+
 
     model_config = SettingsConfigDict(env_file=".env" , extra="ignore")
 

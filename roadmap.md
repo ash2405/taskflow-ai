@@ -21,29 +21,29 @@ Build a production-grade **Multi-Tenant SaaS Task, Billing & AI Automation Platf
 
 ### Day 1 — Project Setup
 
-* \[ \] Create project repository and virtual environment
-* \[ \] Install FastAPI and core dependencies
-* \[ \] Design clean, modular folder structure
-* \[ \] Configure `.env` and `pydantic-settings`
-* \[ \] Create FastAPI application and `/health` endpoint
-* \[ \] Setup Git and `.gitignore`
+* \[X] Create project repository and virtual environment
+* \[X] Install FastAPI and core dependencies
+* \[X] Design clean, modular folder structure
+* \[X] Configure `.env` and `pydantic-settings`
+* \[X] Create FastAPI application and `/health` endpoint
+* \[X] Setup Git and `.gitignore`
 
 ### Day 2 — Logging & Error Handling
 
-* \[ \] Setup Loguru for structured application logging
-* \[ \] Add request correlation IDs middleware
-* \[ \] Configure log files / stdout JSON formatting
-* \[ \] Create custom domain exceptions
-* \[ \] Create global exception handlers
-* \[ \] Standardize error response format (RFC 7807 / consistent JSON)
+* \[X] Setup Loguru for structured application logging
+* \[X] Add request correlation IDs middleware
+* \[X] Configure log files / stdout JSON formatting
+* \[X] Create custom domain exceptions
+* \[X] Create global exception handlers
+* \[X] Standardize error response format (RFC 7807 / consistent JSON)
 
 ### Day 3 — PostgreSQL + Async SQLAlchemy
 
-* \[ \] Configure PostgreSQL
-* \[ \] Create async SQLAlchemy engine
-* \[ \] Create `AsyncSession` and `Base`
-* \[ \] Implement `get_db()` dependency
-* \[ \] Configure database environment variables and pooling
+* \[X] Configure PostgreSQL
+* \[X] Create async SQLAlchemy engine
+* \[X] Create `AsyncSession` and `Base`
+* \[X] Implement `get_db()` dependency
+* \[X] Configure database environment variables and pooling
 
 ### Day 4 — Multi-Tenant Core Models
 
