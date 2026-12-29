@@ -6,7 +6,7 @@ from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.session import Base
-from app.models.mixins import TimestampMixin, UUIDPrimaryKeyMixin
+from app.models.mixins import TimeStampMixin, UUIDPrimaryKeyMixin
 
 
 class TenantRole(StrEnum):
@@ -16,7 +16,7 @@ class TenantRole(StrEnum):
     VIEWER = "viewer"
 
 
-class TenantMembership(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+class TenantMembership(UUIDPrimaryKeyMixin, TimeStampMixin, Base):
     __tablename__ = "tenant_memberships"
     __table_args__ = (
         # name: Constraint ka explicit naam—Alembic migrations aur error logs mein directly samajh aata hai ki kaunsa rule break hua.

@@ -62,3 +62,18 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
 * Tenant Membership & RBAC Role (app/models/membership.py)
 * Project Model (app/models/project.py)
 * Task Model (app/models/task.py)
+
+##  Alembic Migrations
+* Initialize Alembic (async template):alembic init -t async alembic
+* Configure alembic/env.py:
+    - target_metadata = Base.metadata set karein.
+    - app.models import karein taaki autogenerate saare tables (tenants, users, tenant_memberships, projects, tasks) aur enums detect kare.
+    - sqlalchemy.url ko settings.database_url se override karein (.env / pydantic-settings).
+    - config.set_main_option(setting.database_url.replace("%", "%%"))
+    - Run cmd:
+      - alembic revision --autogenerate -m "create core multi-tenant tables"
+      - alembic upgrade head
+      - alembic downgrade -1
+      - alembic upgrade head
+    - alembic check
+
