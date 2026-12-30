@@ -81,3 +81,10 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
 * Base Repository (app/repositories/base.py)
 * Tenant-Scoped Repository (app/repositories/tenant_base.py)
 * Domain Repositories (app/repositories/project.py, app/repositories/task.py, app/repositories/__init__.py)
+
+## Pydantic v2 Schemas
+* Create request/response schemas for Auth, Tenant, Project, and Task
+  - Common & Pagination (app/schemas/common.py)
+  - Tenant Schemas (app/schemas/tenant.py)
+  - Project Schemas (app/schemas/project.py)
+  - Task Schemas (app/schemas/task.py)

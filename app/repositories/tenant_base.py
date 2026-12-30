@@ -9,6 +9,12 @@ from app.db.session import Base
 
 TenantModelT = TypeVar("TenantModelT", bound=Base)
 
+# TenantRepository — Composition + Tenant Guard
+    # Kya karta hai: Apne andar model, session, aur tenant_id store karta hai, aur _base_stmt() mein WHERE tenant_id == self.tenant_id laga deta hai.
+    # Notice karo (important detail): Hamare mein TenantRepository ne BaseRepository ko inherit nahi kiya, balki khud ka session + tenant_id wrapper rakha hai. Kyun?
+        # Kyunki BaseRepository.get_by_id(id) tenant-unaware hai — agar TenantRepository usko inherit karke expose kar deta, to koi galti se bina tenant_id ke get_by_id() call kar sakta tha.
+        # create() mein force karta hai ki obj.tenant_id == self.tenant_id rahe.
+        # update_fields() mein id aur tenant_id ko overwrite hone se rokta hai.
 
 class TenantRepository(Generic[TenantModelT]):
     def __init__(

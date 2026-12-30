@@ -8,6 +8,10 @@ from app.db.session import Base
 
 ModelT = TypeVar("ModelT", bound=Base)
 
+# BaseRepository — Sabse Neeche Ka Generic Base
+    # Kya karta hai: create(), get_by_id(), delete() jaise common kaam.
+    # Generic ([ModelT]) kyun: Taaki ek hi class User, Tenant, ya kisi bhi model ke saath type-safe kaam kar sake.
+    # Limitation: Isme tenant check nahi hai — isliye isko User ya Tenant jaise global tables ke liye use karte hain, Task ke liye directly nahi.
 
 class BaseRepository(Generic[ModelT]):
     def __init__(self, model: type[ModelT], session: AsyncSession) -> None:
