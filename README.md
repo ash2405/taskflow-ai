@@ -77,3 +77,7 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
       - alembic upgrade head
     - alembic check
 
+## Repository Layer + Tenant Guard
+* Base Repository (app/repositories/base.py)
+* Tenant-Scoped Repository (app/repositories/tenant_base.py)
+* Domain Repositories (app/repositories/project.py, app/repositories/task.py, app/repositories/__init__.py)
