@@ -88,3 +88,22 @@ pytest.ini, .flake8—woh ab ek hi jagah aa jaata hai.
   - Tenant Schemas (app/schemas/tenant.py)
   - Project Schemas (app/schemas/project.py)
   - Task Schemas (app/schemas/task.py)
+
+## Password Hashing & JWT Auth Foundations
+```py
+  * Passlib/Argon2 ya pwdlib / bcrypt se secure password hashing + verification (hash_password, verify_password) — timing-safe aur downgrade-safe.
+
+  * Short-lived Access JWT (sub, tenant_id optional/active, role optional, jti, exp, iat, type="access") aur Refresh JWT (type="refresh", jti, exp) creation & decoding.
+
+  * Auth settings (JWT_SECRET_KEY, JWT_ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES, REFRESH_TOKEN_EXPIRE_DAYS) in config.py.
+
+  * Auth DTOs (LoginRequest, RegisterRequest, TokenPair, RefreshRequest, UserRead).
+```
+* Add Auth Dependencies (pyproject.toml) : in Dependecies Array
+  - "pyjwt>=2.9.0",
+  - "pwdlib[argon2]>=0.2.0",
+  - "email-validator>=2.2.0",
+  - pip install -e ".[dev]
+* Config Update (app/core/config.py & .env.example)
+* Security Helpers (app/core/security.py)
+* Auth Schemas (app/schemas/auth.py)
